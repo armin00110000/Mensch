@@ -14,7 +14,21 @@ namespace Mensch.Views
     {
     public void ShowWelcomeMessage()
         {
-            Console.WriteLine("Willkommen خوش آمدید");
+
+         Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+             /* RLM-Zeichen hinzufügen (\u200F)
+             string persianWelcome = "\u200Fخوش آمدید"; // RTL-Mark vor dem Text
+             //Console.WriteLine($"Willkommen {persianWelcome}");*/
+
+            Console.WriteLine("Willkommen");
+
+            string persianWelcome = "خوش آمدید";
+            string reversed = new string(persianWelcome.Reverse().ToArray());
+            Console.WriteLine(reversed);
+            Console.WriteLine();
+
+
             Console.WriteLine("Diese Anwendung verwaltet verschiedene Arten von Menschen.");
             Console.WriteLine();
         }
