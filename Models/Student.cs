@@ -1,0 +1,16 @@
+﻿using System;
+namespace Mensch.Models
+{
+    public class Student : Person
+    {
+        public string Hochschule { get; set; }
+        public string Studiengang { get; set; }
+        public Student(string vorname, string nachname, string wohnort, string geburtsort, string beruf, string hochschule, string studiengang)
+            : base(vorname, nachname, wohnort, geburtsort, beruf)
+
+        {
+            Hochschule = hochschule;
+            Studiengang = studiengang;
+        }
+    }
+}
