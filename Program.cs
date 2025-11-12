@@ -9,7 +9,7 @@
 
 using Mensch.Controllers;
 
-namespace MyApp
+namespace Mensch
 {
     internal class Program
     {
@@ -17,7 +17,7 @@ namespace MyApp
         {
             var controller = new MainControllers();
             controller.Start();
-            Console.ReadLine();
+            Console.ReadLine(); 
         }
     }
 }
