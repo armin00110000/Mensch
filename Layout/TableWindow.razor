@@ -1,0 +1,47 @@
+﻿@using MenschGUIBlazor.Models
+
+<div class="modal-backdrop show" style="z-index: 1050;"></div>
+<div class="modal show d-block" style="z-index: 1060;" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Alle Personen</h5>
+                <button type="button" class="btn-close" @onclick="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Vorname</th>
+                            <th>Nachname</th>
+                            <th>Wohnort</th>
+                            <th>Geburtsort</th>
+                            <th>Beruf</th>
+                            <th>Typ</th>
+                            <th>Spezifische Informationen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var person in Persons)
+                        {
+                            <tr>
+                                <td>@person.Vorname</td>
+                                <td>@person.Nachname</td>
+                                <td>@person.Wohnort</td>
+                                <td>@person.Geburtsort</td>
+                                <td>@person.Beruf</td>
+                                <td>@person.GetType().Name</td>
+                                <td>
+                                    @GetSpecificInfo(person)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" @onclick="Close">Schließen</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,16 +1,19 @@
-﻿namespace Mensch.Models
+﻿
+namespace MenschGUIBlazor.Models
 {
-
     public class LaendlicherBewohner : Person
     {
-        public string Dorfname { get; set; }
-        public bool HatLandwirtschaftlichenBetrieb { get; set; }
-        public LaendlicherBewohner(string vorname, string nachname, string wohnort, string geburtsort, string beruf, string dorfname, bool hatLandwirtschaftlichenBetrieb)
+        public string Stadtteil { get; set; }
+        public bool BenutztOeffentlicheVerkehrsmittel { get; set; }
+
+        // Parameterloser Konstruktor
+        public LaendlicherBewohner() { }
+
+        public LaendlicherBewohner(string vorname, string nachname, string wohnort, string geburtsort, string beruf, string stadtteil, bool benutztOeffentlicheVerkehrsmittel)
             : base(vorname, nachname, wohnort, geburtsort, beruf)
         {
-            Dorfname = dorfname;
-            HatLandwirtschaftlichenBetrieb = hatLandwirtschaftlichenBetrieb;
+            Stadtteil = stadtteil;
+            BenutztOeffentlicheVerkehrsmittel = benutztOeffentlicheVerkehrsmittel;
         }
     }
-
 }

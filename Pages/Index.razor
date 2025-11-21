@@ -1,0 +1,141 @@
+﻿@page "/"
+@using MenschGUIBlazor.Models
+@using MenschGUIBlazor.Services
+@inject IJSRuntime JSRuntime
+
+<h3>Personenverwaltung</h3>
+
+<button class="btn btn-primary" @onclick="LoadData">Daten laden</button>
+<button class="btn btn-success" @onclick="ShowData">Anzeigen</button>
+<button class="btn btn-info" @onclick="ShowAllInfo">Alle Infos</button>
+
+<p>@StatusMessage</p>
+
+@if (DisplayResults.Any())
+{
+    <select @bind="SelectedResult">
+        @foreach (var item in DisplayResults)
+        {
+            <option>@item</option>
+        }
+    </select>
+}
+
+@if (showTable)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Vorname</th>
+                <th>Nachname</th>
+                <th>Wohnort</th>
+                <th>Geburtsort</th>
+                <th>Beruf</th>
+                <th>Spezifische Infos</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in persons)
+            {
+                <tr>
+                    <td>@p.Vorname</td>
+                    <td>@p.Nachname</td>
+                    <td>@p.Wohnort</td>
+                    <td>@p.Geburtsort</td>
+                    <td>@p.Beruf</td>
+                    <td>
+                        @if (p is Student s)
+                        {
+                            <span>Studiengang: @s.Studiengang</span>
+                        }
+                        @if (p is Dozent d)
+                        {
+                            <span>Institut: @d.Institut</span>
+                        }
+                        @if (p is Stadtbewohner st)
+                        {
+                            <span>Stadtteil: @st.Stadtteil</span>
+                        }
+                        @if (p is LaendlicherBewohner lb)
+                        {
+                            <span>Dorfname: @lb.Dorfname</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Person> persons = new();
+    private List<string> displayResults = new();
+    private string selectedResult = string.Empty;
+    private bool showTable = false;
+    private string statusMessage = string.Empty;
+
+    public List<string> DisplayResults => displayResults;
+    public string SelectedResult { get => selectedResult; set => selectedResult = value; }
+    public string StatusMessage => statusMessage;
+
+    private async Task LoadData()
+    {
+        var service = new PersonService();
+        persons = service.GetSamplePersons();
+        statusMessage = $"Es gibt {persons.Count} Personen in der Liste.";
+        StateHasChanged();
+        await JSRuntime.InvokeVoidAsync("alert", statusMessage);
+    }
+
+    private void ShowData()
+    {
+        if (persons == null || persons.Count == 0)
+        {
+            statusMessage = "Bitte zuerst Daten laden!";
+            StateHasChanged();
+            return;
+        }
+
+        displayResults = persons.Select(p =>
+        {
+            var parts = new List<string>();
+            if (ShowVorname) parts.Add(p.Vorname);
+            if (ShowNachname) parts.Add(p.Nachname);
+            if (ShowWohnort) parts.Add(p.Wohnort);
+            if (ShowGeburtsort) parts.Add(p.Geburtsort);
+            if (ShowBeruf) parts.Add(p.Beruf);
+            if (p is Student student) { parts.Add(student.Studiengang); }
+            return string.Join(" | ", parts);
+        }).ToList();
+
+        statusMessage = $"Angezeigt: {displayResults.Count} Einträge";
+        StateHasChanged();
+    }
+
+    private void ShowAllInfo()
+    {
+        if (persons == null || persons.Count == 0)
+        {
+            statusMessage = "Bitte zuerst Daten laden!";
+            StateHasChanged();
+            return;
+        }
+        showTable = true;
+        StateHasChanged();
+    }
+
+    // Checkbox States (optional)
+    private bool ShowVorname { get; set; } = true;
+    private bool ShowNachname { get; set; } = true;
+    private bool ShowWohnort { get; set; }
+    private bool ShowGeburtsort { get; set; }
+    private bool ShowBeruf { get; set; }
+    private bool ShowHochschule { get; set; }
+    private bool ShowStudiengang { get; set; }
+    private bool ShowInstitut { get; set; }
+    private bool ShowFachbereich { get; set; }
+    private bool ShowStadtteil { get; set; }
+    private bool ShowOeffVerkehr { get; set; }
+    private bool ShowDorfname { get; set; }
+    private bool ShowLandwirtschaft { get; set; }
+}

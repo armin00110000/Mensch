@@ -1,0 +1,39 @@
+.btn-3d {
+    background-color: plum;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: 2px solid darkmagenta;
+    border-radius: 5px;
+    box-shadow: 0 5px 8px rgba(128, 0, 128, 0.6);
+    transition: all 0.3s ease;
+    margin: 5px;
+    cursor: pointer;
+}
+
+    .btn-3d:hover {
+        background-color: mediumpurple;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 12px rgba(128, 0, 128, 0.7);
+    }
+
+    .btn-3d:active {
+        background-color: darkorchid;
+        transform: translateY(0);
+        box-shadow: 0 3px 6px rgba(128, 0, 128, 0.5);
+    }
+
+.card {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.form-check-label {
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+.form-check {
+    margin-bottom: 8px;
+}
